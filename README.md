@@ -30,7 +30,7 @@ Unlike traditional attendance systems, it combines two biometric authentication 
 - **Face Recognition:** Identifies registered students using facial features.
 - **Voice Verification:** Verifies students through voice-based speaker recognition.
 
-The system integrates an interactive Streamlit application, a Flask REST API backend, dedicated face and voice processing pipelines, and Supabase for cloud-based data management.
+The system integrates an interactive Streamlit application, dedicated face and voice processing pipelines, and Supabase for cloud-based data management. Streamlit handles the user interface and application logic, while the Supabase Python client manages database operations.
 
 By combining these technologies, the application provides a dual-modality identity verification workflow before recording attendance.
 
@@ -46,7 +46,6 @@ By combining these technologies, the application provides a dual-modality identi
 | 👨‍🏫 Teacher Dashboard | Enables teachers to manage subjects, students, and attendance records |
 | 🗄️ Cloud Database | Uses Supabase for student and attendance data management |
 | 🎨 Interactive UI | Provides a Streamlit-based interface for students and teachers |
-| 🔗 REST API Backend | Uses Flask APIs to handle backend application services |
 
 ## 🧠 Biometric Authentication
 
@@ -54,7 +53,7 @@ By combining these technologies, the application provides a dual-modality identi
 
 The face recognition pipeline uses computer vision and facial recognition libraries to identify registered students.
 
-**Technologies:** OpenCV, dlib, face_recognition, face_recognition_models.
+**Technologies:** dlib, face_recognition_models, NumPy.
 
 ### 2. Voice Verification
 
@@ -72,9 +71,9 @@ Both biometric pipelines contribute to identity validation, adding another layer
 |---|---|
 | Programming Language | Python |
 | Frontend | Streamlit, HTML, CSS |
-| Backend | Flask, REST API |
-| Computer Vision | OpenCV, dlib |
-| Face Recognition | face_recognition, face_recognition_models |
+| Backend | Streamlit application logic |
+| Computer Vision | dlib |
+| Face Recognition | face_recognition_models, dlib |
 | Voice Processing | Resemblyzer, Librosa |
 | Machine Learning | Scikit-learn |
 | Data Processing | NumPy, Pandas |
@@ -89,8 +88,6 @@ Both biometric pipelines contribute to identity validation, adding another layer
 | Dependency | Purpose |
 |---|---|
 | `streamlit` | Interactive application interface |
-| `flask` | REST API backend |
-| `opencv-python` | Image processing and computer vision |
 | `dlib-bin` | Facial landmark and face processing |
 | `face_recognition` | Face detection and recognition |
 | `face_recognition_models` | Pre-trained face recognition models |
@@ -111,49 +108,35 @@ Both biometric pipelines contribute to identity validation, adding another layer
 
 The application follows a modular architecture in which the frontend communicates with backend services and two independent biometric processing pipelines. The verification results are handled by the Flask REST API, while Supabase manages the application's cloud data.
 
-```mermaid
+
 flowchart TD
-    A["🌐 Streamlit User Interface"] --> B["🔐 User Authentication"]
-    B --> C["👤 Student / Teacher Workflow"]
+    A["Streamlit User Interface"] --> B["User Authentication"]
+    B --> C["Student / Teacher Workflow"]
 
-    C --> D["📋 Student Enrollment"]
-    C --> E["📝 Attendance Verification"]
+    C --> D["Student Enrollment"]
+    C --> E["Attendance Management"]
 
-    D --> F["📸 Face Enrollment"]
-    D --> G["🎙️ Voice Enrollment"]
+    D --> F["Face Enrollment"]
+    D --> G["Voice Enrollment"]
 
-    E --> H["📷 Face Recognition Pipeline"]
-    E --> I["🎤 Voice Verification Pipeline"]
+    E --> H["Face Recognition Pipeline"]
+    E --> I["Voice Recognition Pipeline"]
 
-    H --> J["OpenCV + dlib + face_recognition"]
+    H --> J["dlib + face_recognition_models"]
     I --> K["Librosa + Resemblyzer"]
 
-    J --> L["🧠 Face Verification Result"]
-    K --> M["🧠 Voice Verification Result"]
+    J --> L["Face Matching"]
+    K --> M["Voice Matching"]
 
-    L --> N["🔐 Dual-Modality Verification"]
+    L --> N["Attendance Review"]
     M --> N
 
-    N --> O["⚙️ Flask REST API"]
+    N --> O["Confirm & Save"]
+    O --> P["Supabase Database"]
 
-    O --> P["📋 Attendance Management"]
-    O --> Q["👨‍🎓 Student & Subject Management"]
+    P --> Q["Student Dashboard"]
+    P --> R["Teacher Dashboard"]
 
-    P --> R["☁️ Supabase"]
-    Q --> R
-
-    R --> S["📊 Attendance Records & Data"]
-
-    classDef frontend fill:#e8eaff,stroke:#7777cc,color:#24245a
-    classDef biometric fill:#e1f5ec,stroke:#39966a,color:#174d35
-    classDef backend fill:#f5e8ff,stroke:#a36ac7,color:#54276f
-    classDef database fill:#fff0df,stroke:#d69a48,color:#704414
-
-    class A,B,C,D,E frontend
-    class F,G,H,I,J,K,L,M biometric
-    class N,O,P,Q backend
-    class R,S database
-```
 
 ### Architecture Components
 
@@ -164,7 +147,6 @@ flowchart TD
 | Face Recognition Pipeline | Processes facial input and recognizes registered students |
 | Voice Verification Pipeline | Processes audio and verifies speaker identity |
 | Dual-Modality Verification | Combines the face and voice verification results |
-| Flask REST API | Handles backend services and application communication |
 | Attendance Management | Processes and records attendance information |
 | Supabase | Provides cloud-based storage and data management |
 
@@ -172,12 +154,10 @@ flowchart TD
 
 1. **User Access:** Students and teachers interact with the application through the Streamlit interface.
 2. **Student Enrollment:** Student information and biometric data are registered.
-3. **Face Processing:** The face recognition pipeline processes facial input using OpenCV, dlib, and face recognition models.
-4. **Voice Processing:** The voice pipeline processes audio using Librosa and Resemblyzer.
-5. **Identity Verification:** The system combines the face and voice verification results.
-6. **Backend Processing:** Flask REST APIs handle the application's backend operations.
-7. **Attendance Recording:** Attendance is recorded following successful authentication.
-8. **Cloud Storage:** Supabase manages student, subject, and attendance-related information.
+3. **Voice Processing:** The voice pipeline processes audio using Librosa and Resemblyzer.
+4. **Identity Verification:** The system combines the face and voice verification results.
+5. **Attendance Recording:** Attendance is recorded following successful authentication.
+6. **Cloud Storage:** Supabase manages student, subject, and attendance-related information.
 
 ---
 
@@ -195,7 +175,7 @@ The project uses cloud services to make the application accessible and support i
 
 - Combines two biometric modalities instead of relying on a single authentication method.
 - Integrates computer vision with speaker verification.
-- Connects independent face and voice processing pipelines through a Flask REST API.
+- Integrates face and voice recognition pipelines within a single Streamlit application.
 - Demonstrates practical applications of AI and machine learning in educational environments.
 - Integrates cloud database management with an interactive application interface.
 - Automates attendance workflows while aiming to reduce proxy attendance.
